@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="fr-CA">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Administration — Le Cabinet des secrets</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap"
+      rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 25px;
+    background: #180a10;
+    color: #f5e2bf;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    color-scheme: dark;
+}
+
+h1, h2 {
+    color: #cda765;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 38px;
+    text-align: center;
+    font-style: italic;
+}
+
+.subtitle {
+    text-align: center;
+    color: #cda765;
+}
+
+.panel {
+    border: 1px solid #947044;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    background: #24111a;
+}
+
+label {
+    display: block;
+    margin: 18px 0;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    background: #180c13;
+    border: 1px solid #947044;
+    border-radius: 5px;
+    color: #f5e2bf;
+    font: inherit;
+}
+
+textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 13px;
+    background: #481b2d;
+    color: #f5e2bf;
+    border: 1px solid #cda765;
+    border-radius: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #62263d;
+}
+
+a {
+    color: #cda765;
+}
+
+#status {
+    color: #e6c58b;
+    text-align: center;
+}
+
+#json-output {
+    min-height: 280px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Le Cabinet des secrets</h1>
+
+<p class="subtitle">
+    Administration — Cuir & Fantaisies
+</p>
+
+<div class="panel">
+
+    <a href="index.html?preview=1"
+       target="_blank"
+       rel="noopener">
+        Prévisualiser le cabinet
+    </a>
+
+    <label>
+        Importer secrets.json
+
+        <input type="file"
+               id="import"
+               accept=".json">
+    </label>
+
+    <button id="reload">
+        Recharger les contenus publiés
+    </button>
+
+</div>
+
+<div class="panel">
+
+    <label>
+        Compartiment
+        <select id="day"></select>
+    </label>
+
+    <label>
+        <input type="checkbox" id="published">
+        Secret activé
+    </label>
+
+    <label>
+        Titre
+        <input id="title">
+    </label>
+
+    <label>
+        Message
+        <textarea id="text"></textarea>
+    </label>
+
+    <label>
+        Image — fichier ou URL
+        <input id="image">
+    </label>
+
+    <label>
+        Audio — fichier ou URL
+        <input id="audio">
+    </label>
+
+    <label>
+        Vidéo MP4 — fichier ou URL
+        <input id="video">
+    </label>
+
+    <label>
+        Création 3D — STL ou lien
+        <input id="stl">
+    </label>
+
+    <label>
+        Lien supplémentaire
+        <input id="link">
+    </label>
+
+    <label>
+        Texte du lien
+        <input id="linkLabel">
+    </label>
+
+    <button id="save">
+        Enregistrer le brouillon
+    </button>
+
+    <button id="generate">
+        Générer le code JSON
+    </button>
+
+    <button id="export">
+        Exporter secrets.json
+    </button>
+
+    <p id="status" role="status"></p>
+
+</div>
+
+<div class="panel">
+
+    <h2>Code à publier dans GitHub</h2>
+
+    <textarea id="json-output"
+              readonly></textarea>
+
+    <button id="copy">
+        Copier tout le code JSON
+    </button>
+
+</div>
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const KEY = "cabinet-admin-2026";
+
+const fields = [
+    "title",
+    "text",
+    "image",
+    "audio",
+    "video",
+    "stl",
+    "link",
+    "linkLabel"
+];
+
+let current = 1;
+
+let items = Array.from(
+    { length: 24 },
+    (_, i) => ({
+        day: i + 1,
+        published: false
+    })
+);
+
+for (let i = 1; i <= 24; i++) {
+
+    $("day").add(
+        new Option(i + " décembre", i)
+    );
+
+}
+
+function message(text) {
+    $("status").textContent = text;
+}
+
+function load() {
+
+    const item = items[current - 1];
+
+    fields.forEach(key => {
+        $(key).value = item[key] || "";
+    });
+
+    $("published").checked =
+        Boolean(item.published);
+}
+
+function save() {
+
+    const item = items[current - 1];
+
+    fields.forEach(key => {
+        item[key] = $(key).value;
+    });
+
+    item.published =
+        $("published").checked;
+}
+
+function accept(data) {
+
+    if (
+        !Array.isArray(data) ||
+        data.length !== 24 ||
+        !data.every(
+            (item, i) =>
+                item && item.day === i + 1
+        )
+    ) {
+        throw new Error("Format invalide");
+    }
+
+    items = data;
+
+    load();
+}
+
+function generate() {
+
+    save();
+
+    const json = JSON.stringify(
+        items, null, 2
+    );
+
+    $("json-output").value = json;
+
+    return json;
+}
+
+$("day").onchange = () => {
+
+    save();
+
+    current = Number($("day").value);
+
+    load();
+};
+
+$("save").onclick = () => {
+
+    save();
+
+    try {
+
+        localStorage.setItem(
+            KEY,
+            JSON.stringify(items)
+        );
+
+        message(
+            "Brouillon enregistré sur cet appareil."
+        );
+
+    } catch {
+
+        message(
+            "Stockage indisponible. Exporte ton fichier."
+        );
+
+    }
+};
+
+$("generate").onclick = () => {
+
+    generate();
+
+    message("Code JSON généré.");
+};
+
+$("copy").onclick = async () => {
+
+    const json = generate();
+
+    try {
+
+        await navigator.clipboard.writeText(json);
+
+        message(
+            "Code copié. Tu peux le coller dans GitHub."
+        );
+
+    } catch {
+
+        $("json-output").focus();
+        $("json-output").select();
+
+        message(
+            "Sélectionne et copie le code manuellement."
+        );
+
+    }
+};
+
+$("export").onclick = () => {
+
+    const blob = new Blob(
+        [generate()],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "secrets.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+
+    message("Fichier JSON exporté.");
+};
+
+$("import").onchange = async () => {
+
+    try {
+
+        const file = $("import").files[0];
+
+        if (!file) return;
+
+        accept(
+            JSON.parse(await file.text())
+        );
+
+        message("Fichier importé.");
+
+    } catch {
+
+        message("Fichier JSON invalide.");
+
+    }
+};
+
+async function fetchPublished() {
+
+    const response = await fetch(
+        "secrets.json",
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        throw new Error("Fichier indisponible");
+    }
+
+    accept(await response.json());
+}
+
+$("reload").onclick = async () => {
+
+    if (!confirm(
+        "Remplacer le brouillon actuel par les contenus publiés?"
+    )) return;
+
+    try {
+
+        await fetchPublished();
+
+        try {
+            localStorage.removeItem(KEY);
+        } catch {}
+
+        message("Contenus publiés rechargés.");
+
+    } catch {
+
+        message("Chargement impossible.");
+
+    }
+};
+
+load();
+
+(async () => {
+
+    try {
+
+        const draft = localStorage.getItem(KEY);
+
+        if (draft) {
+
+            accept(JSON.parse(draft));
+
+            message("Brouillon local chargé.");
+
+            return;
+        }
+
+    } catch {}
+
+    try {
+
+        await fetchPublished();
+
+        message("Contenus publiés chargés.");
+
+    } catch {
+
+        message(
+            "Importe ton fichier secrets.json."
+        );
+
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
