@@ -1,0 +1,390 @@
+
+:root {
+    --or: #cda765;
+    --or-clair: #f0d39a;
+    --creme: #f5e2bf;
+    --bourgogne: #481222;
+    --noir: #100609;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at 50% 20%,
+        #301019 0%,
+        #18090e 40%,
+        #100609 75%
+    );
+    color: var(--creme);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    text-align: center;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+main {
+    width: 100%;
+}
+
+/* SCÈNE PRINCIPALE */
+
+.scene {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cabinet {
+    position: relative;
+    width: min(100%, 880px);
+    margin: 0 auto;
+    isolation: isolate;
+}
+
+.cabinet-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    /* Fondu progressif des contours */
+
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 2%,
+            black 94%,
+            transparent 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 2%,
+            black 94%,
+            transparent 100%
+        );
+}
+
+/* Intégration latérale au fond */
+
+.cabinet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to right,
+        var(--noir),
+        transparent 3%,
+        transparent 97%,
+        var(--noir)
+    );
+    z-index: 2;
+}
+
+/* COMPARTIMENTS */
+
+.door {
+    position: absolute;
+    z-index: 3;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background 0.3s,
+        box-shadow 0.3s,
+        border-color 0.3s;
+}
+
+.door:hover,
+.door:focus-visible {
+    background: rgba(205, 167, 101, 0.10);
+    box-shadow: inset 0 0 20px #cda76588;
+    outline: 1px solid var(--or);
+}
+
+.door.today {
+    animation: golden-glow 2.8s ease-in-out infinite;
+}
+
+.door.opened {
+    border-color: #cda76588;
+    box-shadow: inset 0 0 10px #cda76544;
+}
+
+@keyframes golden-glow {
+    0%, 100% {
+        box-shadow:
+            inset 0 0 6px #cda76533,
+            0 0 4px #cda76533;
+    }
+
+    50% {
+        box-shadow:
+            inset 0 0 24px #f0d39a99,
+            0 0 15px #cda765aa;
+    }
+}
+
+/* INVITATION */
+
+.invitation {
+    max-width: 680px;
+    margin: -5px auto 0;
+    padding: 10px 24px 25px;
+}
+
+.ornement {
+    font-size: 32px;
+    color: var(--or);
+    margin: 8px 0;
+}
+
+#status {
+    font-size: clamp(22px, 4vw, 30px);
+    font-style: italic;
+    color: var(--or-clair);
+    margin: 10px 0;
+}
+
+.instruction {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #d5bfae;
+}
+
+.progression {
+    max-width: 280px;
+    margin: 25px auto;
+    font-size: 17px;
+    color: var(--or);
+}
+
+.progress-track {
+    height: 3px;
+    margin-top: 10px;
+    background: #50323b;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        to right,
+        #84602f,
+        #f0d39a
+    );
+    transition: width 0.5s;
+}
+
+/* FENÊTRE DE DÉCOUVERTE */
+
+dialog {
+    position: fixed;
+    width: min(92vw, 580px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    border: 1px solid var(--or);
+    border-radius: 12px;
+    padding: 35px 25px;
+    background: radial-gradient(
+        ellipse at top,
+        #481222,
+        #1b0c13 75%
+    );
+    color: var(--creme);
+    text-align: center;
+    box-shadow:
+        0 0 60px #000000bb,
+        inset 0 0 40px #00000044;
+}
+
+dialog[open] {
+    animation: reveal 0.5s ease-out;
+}
+
+dialog::backdrop {
+    background: rgba(8, 3, 6, 0.88);
+    backdrop-filter: blur(7px);
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--or);
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.modal-ornement {
+    font-size: 45px;
+    color: var(--or);
+}
+
+#secret-date {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--or);
+    font-size: 15px;
+}
+
+#secret-title {
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(30px, 6vw, 42px);
+    color: var(--or-clair);
+    margin: 15px 0;
+}
+
+.gold-line {
+    height: 1px;
+    width: 80%;
+    margin: 20px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--or),
+        transparent
+    );
+}
+
+#secret-text {
+    font-size: 22px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+#secret-media img,
+#secret-media video {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 6px;
+    margin: 20px auto;
+}
+
+#secret-media audio {
+    width: 100%;
+    margin: 20px auto;
+}
+
+.gold-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 26px;
+    border: 1px solid var(--or);
+    border-radius: 5px;
+    background: linear-gradient(
+        145deg,
+        #502030,
+        #280d17
+    );
+    color: var(--or-clair);
+    font-family: inherit;
+    font-size: 19px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.gold-button:hover {
+    background: #633044;
+    box-shadow: 0 0 15px #cda76544;
+}
+
+/* SIGNATURE */
+
+footer {
+    padding: 5px 20px 35px;
+    color: #b99a75;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+.signature {
+    font-size: 24px;
+    font-style: italic;
+    color: var(--or);
+}
+
+footer small {
+    display: block;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* TÉLÉPHONES */
+
+@media (max-width: 600px) {
+
+    .cabinet {
+        width: 100%;
+    }
+
+    .invitation {
+        padding: 5px 18px 20px;
+    }
+
+    .instruction {
+        font-size: 18px;
+    }
+
+    dialog {
+        padding: 25px 20px;
+    }
+
+    #secret-text {
+        font-size: 20px;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
