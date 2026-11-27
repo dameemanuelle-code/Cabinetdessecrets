@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Le Cabinet des secrets | Cuir & Fantaisies</title>
+
+    <meta name="description"
+          content="24 jours de découvertes dans l'univers de Cuir & Fantaisies.">
+
+    <meta name="theme-color" content="#100609">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+          rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<main>
+
+    <h1 class="sr-only">
+        Le Cabinet des secrets — Cuir & Fantaisies
+    </h1>
+
+    <section class="scene">
+
+        <div class="cabinet" id="cabinet">
+
+            <img
+                src="cabinet.png"
+                alt="Le Cabinet des secrets, 24 compartiments à découvrir"
+                class="cabinet-image"
+                fetchpriority="high"
+            >
+
+        </div>
+
+    </section>
+
+    <section class="invitation">
+
+        <div class="ornement">❦</div>
+
+        <p id="status" role="status">
+            Chaque jour, un nouveau secret se dévoile.
+        </p>
+
+        <p class="instruction">
+            Effleure le compartiment de ton choix
+            et laisse ta curiosité te guider.
+        </p>
+
+        <div class="progression">
+            <span id="progression">0 / 24 secrets découverts</span>
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="secret-modal">
+
+    <button
+        class="close"
+        id="close-modal"
+        aria-label="Fermer"
+    >×</button>
+
+    <div class="modal-ornement">❦</div>
+
+    <p id="secret-date"></p>
+
+    <h2 id="secret-title"></h2>
+
+    <div class="gold-line"></div>
+
+    <div id="secret-text"></div>
+
+    <div id="secret-media"></div>
+
+    <button class="gold-button" id="return-button">
+        Refermer le secret
+    </button>
+
+</dialog>
+
+<footer>
+
+    <div class="ornement">❦</div>
+
+    <p class="signature">
+        Dame Émanuelle & DomSteel
+    </p>
+
+    <p>Cuir & Fantaisies</p>
+
+    <small>Décembre 2026 — Tous droits réservés</small>
+
+</footer>
+
+</body>
+</html>
