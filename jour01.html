@@ -1,13 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="fr-CA">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Derrière les portes du Cabinet</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" 
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --or: #cda765;
     --or-clair: #f0d39a;
@@ -22,7 +26,11 @@
 
 body {
     margin: 0;
-    background: radial-gradient(ellipse at top, #38131e, #100609 65%);
+    background: radial-gradient(
+        ellipse at top,
+        #38131e,
+        #100609 65%
+    );
     color: var(--creme);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 21px;
@@ -84,7 +92,7 @@ h3 {
     color: var(--or);
     font-size: 25px;
     text-align: center;
-    margin: 30px 0;
+    margin: 35px 0;
 }
 
 .introduction {
@@ -100,7 +108,11 @@ h3 {
 }
 
 .portrait {
-    background: linear-gradient(145deg, #30121d, #180b10);
+    background: linear-gradient(
+        145deg,
+        #30121d,
+        #180b10
+    );
     border: 1px solid #cda76570;
     border-radius: 6px;
     padding: 18px;
@@ -108,6 +120,7 @@ h3 {
 }
 
 .portrait img {
+    display: block;
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
@@ -136,6 +149,7 @@ h3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    margin-top: 25px;
 }
 
 figure {
@@ -167,7 +181,9 @@ figcaption {
 }
 
 details {
+    display: block;
     border: 1px solid #cda76570;
+    background: #180b10;
     padding: 20px;
     margin: 25px 0;
     border-radius: 5px;
@@ -177,12 +193,16 @@ summary {
     cursor: pointer;
     color: var(--or-clair);
     text-align: center;
+    font-size: 23px;
+    padding: 12px;
 }
 
 .avertissement {
     font-size: 17px;
     text-align: center;
     color: #c7b6a0;
+    max-width: 650px;
+    margin: 20px auto;
 }
 
 .symbole {
@@ -191,7 +211,11 @@ summary {
     padding: 35px 20px;
     max-width: 700px;
     border: 1px solid var(--or);
-    background: radial-gradient(ellipse at center, #381b22, #17090e);
+    background: radial-gradient(
+        ellipse at center,
+        #381b22,
+        #17090e
+    );
     box-shadow: 0 0 30px #cda76512;
 }
 
@@ -203,9 +227,10 @@ summary {
 }
 
 .cle {
+    display: block;
     width: 230px;
     max-width: 90%;
-    margin: 15px auto;
+    margin: 25px auto;
     filter: drop-shadow(0 0 12px #cda76540);
 }
 
@@ -236,6 +261,7 @@ summary {
 dialog {
     background: #100609;
     border: 1px solid var(--or);
+    border-radius: 5px;
     padding: 12px;
     max-width: 95vw;
     max-height: 95vh;
@@ -243,7 +269,7 @@ dialog {
 }
 
 dialog::backdrop {
-    background: #000000e8;
+    background: #000000ed;
 }
 
 dialog img {
@@ -261,7 +287,16 @@ dialog img {
     color: var(--or);
     border: 1px solid var(--or);
     font-size: 25px;
+    padding: 4px 14px;
     cursor: pointer;
+}
+
+.zoom:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--or-clair);
+    outline-offset: 4px;
 }
 
 footer {
@@ -269,14 +304,21 @@ footer {
     color: var(--or);
     font-size: 15px;
     letter-spacing: 2px;
+    margin-top: 40px;
 }
 
 @keyframes apparition {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 @media (max-width: 600px) {
+
     main {
         padding: 20px 12px 40px;
     }
@@ -301,44 +343,74 @@ footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
+
+    details {
+        padding: 10px;
+    }
+
+    figcaption {
+        font-size: 17px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
 <main>
 
+<!-- EN-TÊTE -->
+
 <header>
 
-    <img class="logo"
-         src="jour01/logo.jpg"
-         alt="Cuir & Fantaisies">
+    <img
+        class="logo"
+        src="jour01/logo.jpg"
+        alt="Logo Cuir &amp; Fantaisies"
+    >
 
-    <div class="date">1er décembre 2026</div>
+    <div class="date">
+        1er décembre 2026
+    </div>
 
-    <h1>Derrière les portes<br>du Cabinet</h1>
+    <h1>
+        Derrière les portes<br>
+        du Cabinet
+    </h1>
 
-    <div class="ornement">━━━━ ❦ ━━━━</div>
+    <div class="ornement">
+        ━━━━ ❦ ━━━━
+    </div>
 
 </header>
+
+
+<!-- INTRODUCTION -->
 
 <section class="introduction">
 
     <p>
         Derrière chaque porte se cache une découverte.
         Derrière chaque découverte se dessine une passion.
-        Et derrière Cuir & Fantaisies, il y a nous.
+        Et derrière Cuir &amp; Fantaisies, il y a nous.
     </p>
 
-    <h2>Dame Émanuelle & DomSteel</h2>
+    <h2>
+        Dame Émanuelle &amp; DomSteel
+    </h2>
 
     <p>
         Deux personnalités, deux sensibilités,
@@ -348,22 +420,27 @@ footer {
 
 </section>
 
+
+<!-- PRÉSENTATION DU DUO -->
+
 <section class="equipe">
 
     <article class="portrait">
 
-        <img class="zoom"
-             src="jour01/emanuelle.jpg"
-             alt="Portrait de Dame Émanuelle">
+        <img
+            class="zoom"
+            src="jour01/emanuelle.jpg"
+            alt="Portrait de Dame Émanuelle"
+        >
 
         <h3>Dame Émanuelle</h3>
 
         <div class="sous-titre">
-            Créativité & raffinement
+            Créativité &amp; raffinement
         </div>
 
         <p>
-            Curieuse, créative et passionnée,
+            Curieuse, inventive et passionnée,
             elle affectionne autant le raffinement
             que l'audace.
         </p>
@@ -377,16 +454,19 @@ footer {
 
     </article>
 
+
     <article class="portrait">
 
-        <img class="zoom"
-             src="jour01/domsteel.jpg"
-             alt="Portrait de DomSteel">
+        <img
+            class="zoom"
+            src="jour01/domsteel.jpg"
+            alt="Portrait de DomSteel"
+        >
 
         <h3>DomSteel</h3>
 
         <div class="sous-titre">
-            Audace & complicité
+            Audace &amp; complicité
         </div>
 
         <p>
@@ -396,25 +476,31 @@ footer {
         </p>
 
         <p>
-            Ensemble, ils imaginent de nouvelles
-            expériences et donnent vie à des
-            projets parfois conventionnels,
-            parfois délicieusement insolites.
+            Ensemble, ils imaginent des expériences
+            originales et donnent vie à des projets
+            parfois conventionnels, parfois
+            délicieusement insolites.
         </p>
 
     </article>
 
 </section>
 
-<div class="ornement">━━━━ ❦ ━━━━</div>
+
+<div class="ornement">
+    ━━━━ ❦ ━━━━
+</div>
+
+
+<!-- NOTRE COMPLICITÉ -->
 
 <section class="complicite">
 
     <h2>Une passion commune</h2>
 
     <p>
-        Cuir & Fantaisies, c'est avant tout
-        une complicité.
+        Cuir &amp; Fantaisies,
+        c'est avant tout une complicité.
     </p>
 
     <p>
@@ -432,7 +518,13 @@ footer {
 
 </section>
 
-<div class="ornement">━━━━ ❦ ━━━━</div>
+
+<div class="ornement">
+    ━━━━ ❦ ━━━━
+</div>
+
+
+<!-- GALERIE PHOTOGRAPHIQUE -->
 
 <section>
 
@@ -443,55 +535,114 @@ footer {
         entre élégance, créativité et audace.
     </p>
 
-       <summary>
+    <details>
+
+        <summary>
             Découvrir la galerie thématique — 18 ans et plus
         </summary>
 
+        <p class="avertissement">
+            Photographies destinées à un public adulte.
+            Ces images ne constituent pas des instructions
+            ni des invitations à reproduire les pratiques
+            représentées.
+        </p>
+
         <div class="galerie">
-                     src="jour01/duo.jpg"
-                     alt="Photographie du duo"
-                     loading="lazy">
-                <figcaption>La complicité</figcaption>
-            </figure>
 
             <figure>
-                <img class="zoom"
-                     src="jour01/rouge-noir.jpg"
-                     alt="Composition rouge et noire"
-                     loading="lazy">
-                <figcaption>Rouge et noir</figcaption>
+
+                <img
+                    class="zoom"
+                    src="jour01/duo.jpg"
+                    alt="Photographie du duo"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    La complicité
+                </figcaption>
+
             </figure>
 
-            <figure>
-                <img class="zoom"
-                     src="jour01/corset.jpg"
-                     alt="Composition autour du corset"
-                     loading="lazy">
-                <figcaption>Les contrastes</figcaption>
-            </figure>
 
             <figure>
-                <img class="zoom"
-                     src="jour01/studio.jpg"
-                     alt="Photographie du studio"
-                     loading="lazy">
-                <figcaption>Les coulisses</figcaption>
+
+                <img
+                    class="zoom"
+                    src="jour01/rouge-noir.jpg"
+                    alt="Composition rouge et noire"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Rouge et noir
+                </figcaption>
+
             </figure>
 
-            <figure>
-                <img class="zoom"
-                     src="jour01/exterieur.jpg"
-                     alt="Photographie extérieure"
-                     loading="lazy">
-                <figcaption>L'insolite</figcaption>
-            </figure>
 
             <figure>
-                <img class="zoom"
-                     src="jour01/piscine.jpg"
-                     alt="Photographie en extérieur"
-                     loading="lazy">
-                <figcaption>Hors des conventions</figcaption>
+
+                <img
+                    class="zoom"
+                    src="jour01/corset.jpg"
+                    alt="Composition autour du corset"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Les contrastes
+                </figcaption>
+
+            </figure>
+
+
+            <figure>
+
+                <img
+                    class="zoom"
+                    src="jour01/studio.jpg"
+                    alt="Photographie du studio"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Les coulisses
+                </figcaption>
+
+            </figure>
+
+
+            <figure>
+
+                <img
+                    class="zoom"
+                    src="jour01/exterieur.jpg"
+                    alt="Photographie extérieure"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    L'insolite
+                </figcaption>
+
+            </figure>
+
+
+            <figure>
+
+                <img
+                    class="zoom"
+                    src="jour01/piscine.jpg"
+                    alt="Photographie en extérieur"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Hors des conventions
+                </figcaption>
+
             </figure>
 
         </div>
@@ -500,11 +651,18 @@ footer {
 
 </section>
 
+
+<!-- LES 24 JOURNÉES -->
+
 <section class="introduction">
 
-    <div class="ornement">━━━━ ❦ ━━━━</div>
+    <div class="ornement">
+        ━━━━ ❦ ━━━━
+    </div>
 
-    <h2>Vingt-quatre jours de découvertes</h2>
+    <h2>
+        Vingt-quatre jours de découvertes
+    </h2>
 
     <p>
         Pendant ces vingt-quatre jours,
@@ -525,52 +683,93 @@ footer {
 
 </section>
 
+
+<!-- PREMIER SYMBOLE DE LA COLLECTION -->
+
 <section class="symbole">
 
     <div class="collection">
         Les trésors du Cabinet
     </div>
 
-    <svg class="cle"
-         viewBox="0 0 260 135"
-         role="img"
-         aria-label="Clé dorée ornementale">
+    <svg
+        class="cle"
+        viewBox="0 0 260 135"
+        role="img"
+        aria-label="Clé dorée ornementale"
+    >
 
         <defs>
-            <linearGradient id="or"
-                x1="0" y1="0" x2=".3" y2="1">
 
-                <stop offset="0%" stop-color="#f5dda1"/>
-                <stop offset="45%" stop-color="#b18539"/>
-                <stop offset="70%" stop-color="#e3bf74"/>
-                <stop offset="100%" stop-color="#8c6129"/>
+            <linearGradient
+                id="or"
+                x1="0"
+                y1="0"
+                x2=".3"
+                y2="1"
+            >
+
+                <stop
+                    offset="0%"
+                    stop-color="#f5dda1"
+                />
+
+                <stop
+                    offset="45%"
+                    stop-color="#b18539"
+                />
+
+                <stop
+                    offset="70%"
+                    stop-color="#e3bf74"
+                />
+
+                <stop
+                    offset="100%"
+                    stop-color="#8c6129"
+                />
 
             </linearGradient>
+
         </defs>
 
-        <g transform="translate(130 68) rotate(-25) translate(-130 -68)"
-           stroke="url(#or)"
-           stroke-linejoin="round">
 
-            <path d="M76 62 H225 V72 H216 V91 H205 V72 H193 V85 H182 V72 H76 Z"
-                  fill="url(#or)"
-                  stroke-width="2"/>
+        <g
+            transform="translate(130 68) rotate(-25) translate(-130 -68)"
+            stroke="url(#or)"
+            stroke-linejoin="round"
+        >
 
-            <path d="M80 67 C62 55 86 28 61 26 C47 10 27 29 34 46 C5 39 5 92 34 85 C27 109 59 117 65 94 C88 100 65 79 80 67 Z"
-                  fill="none"
-                  stroke-width="7"/>
+            <path
+                d="M76 62 H225 V72 H216 V91 H205 V72 H193 V85 H182 V72 H76 Z"
+                fill="url(#or)"
+                stroke-width="2"
+            />
 
-            <ellipse cx="44" cy="67"
-                     rx="13" ry="17"
-                     fill="none"
-                     stroke-width="4"/>
+            <path
+                d="M80 67 C62 55 86 28 61 26 C47 10 27 29 34 46 C5 39 5 92 34 85 C27 109 59 117 65 94 C88 100 65 79 80 67 Z"
+                fill="none"
+                stroke-width="7"
+            />
 
-            <path d="M91 55 V79 M99 57 V77"
-                  stroke-width="5"/>
+            <ellipse
+                cx="44"
+                cy="67"
+                rx="13"
+                ry="17"
+                fill="none"
+                stroke-width="4"
+            />
+
+            <path
+                d="M91 55 V79 M99 57 V77"
+                stroke-width="5"
+            />
 
         </g>
 
     </svg>
+
 
     <h2>La clé</h2>
 
@@ -579,8 +778,10 @@ footer {
     </div>
 
     <p style="font-style:italic">
+
         Toute découverte commence par une porte
         que l'on ose entrouvrir.
+
     </p>
 
     <p>
@@ -598,35 +799,64 @@ footer {
 
 </section>
 
+
+<!-- SIGNATURE -->
+
 <div class="signature">
+
     Bienvenue chez nous.<br>
-    Dame Émanuelle & DomSteel
+
+    Dame Émanuelle &amp; DomSteel
+
 </div>
 
+
+<!-- RETOUR AU CALENDRIER -->
+
 <a class="retour" href="index.html">
+
     ❦ Retour au Cabinet
+
 </a>
 
+
 <footer>
-    CUIR & FANTAISIES<br>
+
+    CUIR &amp; FANTAISIES<br>
+
     LE CABINET DES SECRETS — 2026
+
 </footer>
 
 </main>
 
-<dialog id="visionneuse">
 
-    <button class="fermer"
-            id="fermer"
-            aria-label="Fermer la photographie">
+<!-- VISIONNEUSE PHOTOGRAPHIQUE -->
+
+<dialog
+    id="visionneuse"
+    aria-label="Photographie agrandie"
+>
+
+    <button
+        type="button"
+        class="fermer"
+        id="fermer"
+        aria-label="Fermer la photographie"
+    >
+
         ×
+
     </button>
 
     <img id="photo-agrandie" alt="">
 
 </dialog>
 
+
 <script>
+
+"use strict";
 
 const visionneuse =
     document.getElementById("visionneuse");
@@ -634,37 +864,107 @@ const visionneuse =
 const photoAgrandie =
     document.getElementById("photo-agrandie");
 
+const boutonFermer =
+    document.getElementById("fermer");
+
+
+/* ÉVITER LES DOUBLONS DE PHOTOGRAPHIES */
+
+const imagesVues = new Set();
+
+document.querySelectorAll("main img").forEach(image => {
+
+    const adresse = new URL(
+        image.getAttribute("src"),
+        document.baseURI
+    ).href;
+
+    if (imagesVues.has(adresse)) {
+
+        const figure = image.closest("figure");
+
+        if (figure) {
+            figure.remove();
+        } else {
+            image.remove();
+        }
+
+    } else {
+
+        imagesVues.add(adresse);
+
+    }
+
+});
+
+
+/* AGRANDISSEMENT DES PHOTOGRAPHIES */
+
 document.querySelectorAll(".zoom").forEach(image => {
 
     image.tabIndex = 0;
+
     image.setAttribute("role", "button");
 
+    image.setAttribute(
+        "aria-label",
+        "Agrandir : " + image.alt
+    );
+
     function ouvrir() {
+
         photoAgrandie.src = image.src;
+
         photoAgrandie.alt = image.alt;
+
         visionneuse.showModal();
+
     }
 
     image.addEventListener("click", ouvrir);
 
     image.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
+
+        if (
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
             event.preventDefault();
+
             ouvrir();
+
         }
+
     });
 
 });
 
-document.getElementById("fermer")
-    .addEventListener("click", () => {
-        visionneuse.close();
-    });
+
+/* FERMETURE DE LA VISIONNEUSE */
+
+boutonFermer.addEventListener("click", () => {
+
+    visionneuse.close();
+
+});
 
 visionneuse.addEventListener("click", event => {
+
     if (event.target === visionneuse) {
+
         visionneuse.close();
+
     }
+
+});
+
+visionneuse.addEventListener("close", () => {
+
+    photoAgrandie.removeAttribute("src");
+
+    photoAgrandie.alt = "";
+
 });
 
 </script>
