@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="fr-CA">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Secret 02 — Derrière le masque</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --or: #cda765;
+    --or-clair: #f0d39a;
+    --creme: #f5e2bf;
+    --bourgogne: #481222;
+    --noir: #100609;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at top,
+        #301019,
+        #100609 70%
+    );
+    color: var(--creme);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 18px 50px;
+    animation: apparition 1.5s ease;
+}
+
+/* IMAGE PRINCIPALE */
+
+.ambiance {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 0 40px #00000080;
+}
+
+/* EN-TÊTE */
+
+header {
+    text-align: center;
+    padding: 20px 0 5px;
+}
+
+.date {
+    color: var(--or);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: var(--or-clair);
+    font-size: clamp(40px, 7vw, 65px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 20px auto;
+}
+
+h2 {
+    color: var(--or-clair);
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 20px auto;
+}
+
+.ornement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--or);
+    font-size: 24px;
+    margin: 25px auto;
+}
+
+.ornement::before,
+.ornement::after {
+    content: "";
+    width: 85px;
+    height: 1px;
+    background: var(--or);
+}
+
+/* TEXTE PRINCIPAL */
+
+.secret {
+    background: #190d14;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0 0 25px;
+    box-shadow: 0 0 35px #00000030;
+}
+
+.texte {
+    padding: 5px 30px 10px;
+    text-align: left;
+}
+
+.texte p {
+    margin: 20px 0;
+}
+
+.question {
+    font-size: 25px;
+    color: var(--or-clair);
+    font-style: italic;
+}
+
+.citation {
+    text-align: center;
+    color: var(--or-clair);
+    font-size: 27px;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.signature {
+    text-align: center;
+    color: var(--or);
+    font-size: 28px;
+    font-weight: 600;
+    margin: 25px auto 10px;
+}
+
+/* CADEAU 3D */
+
+.cadeau {
+    margin: 45px auto;
+    padding: 35px 25px;
+    border: 1px solid var(--or);
+    border-radius: 10px;
+    background: radial-gradient(
+        ellipse at center,
+        #381b22,
+        #17090e
+    );
+    text-align: center;
+    box-shadow: 0 0 35px #cda76515;
+}
+
+.collection {
+    color: var(--or);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.masque {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 6px;
+    border: 1px solid #cda76570;
+}
+
+.description {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.bouton {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 15px 35px;
+    border-radius: 5px;
+    border: 1px solid var(--or-clair);
+    background: linear-gradient(
+        135deg,
+        #ead19a,
+        #cda765,
+        #a77a3b
+    );
+    color: #18090e;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #cda76560;
+}
+
+.bouton-secondaire {
+    display: inline-block;
+    border: 1px solid var(--or);
+    color: var(--or-clair);
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    margin: 15px auto;
+    font-size: 21px;
+    transition: 0.3s;
+}
+
+.bouton-secondaire:hover {
+    background: var(--or);
+    color: var(--noir);
+}
+
+.note {
+    font-size: 17px;
+    color: #c7b6a0;
+    line-height: 1.5;
+}
+
+/* COULEURS */
+
+.couleurs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+.couleur {
+    color: var(--or-clair);
+    font-size: 17px;
+}
+
+.pastille {
+    display: block;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--or);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+}
+
+.noir {
+    background: #111111;
+}
+
+.rouge {
+    background: #850e27;
+}
+
+.argent {
+    background: linear-gradient(
+        135deg,
+        #eeeeee,
+        #555555
+    );
+}
+
+.dore {
+    background: linear-gradient(
+        135deg,
+        #e8d29a,
+        #87602e
+    );
+}
+
+/* CONSEILS D'IMPRESSION */
+
+.atelier {
+    max-width: 700px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.caracteristiques {
+    max-width: 500px;
+    margin: 25px auto;
+    border-top: 1px solid #cda76550;
+}
+
+.ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 5px;
+    border-bottom: 1px solid #cda76530;
+    font-size: 20px;
+    text-align: left;
+}
+
+.ligne span:last-child {
+    color: var(--or-clair);
+    text-align: right;
+}
+
+/* MODÈLE COMPLÉMENTAIRE */
+
+.inspiration {
+    text-align: center;
+    max-width: 700px;
+    margin: 45px auto;
+    padding: 25px 20px;
+    border: 1px solid #cda76550;
+    border-radius: 8px;
+    background: #190d14;
+}
+
+.inspiration a {
+    color: var(--or-clair);
+}
+
+/* RETOUR AU CALENDRIER */
+
+.retour {
+    display: block;
+    width: fit-content;
+    margin: 40px auto;
+    padding: 12px 30px;
+    border: 1px solid var(--or);
+    color: var(--or-clair);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.retour:hover {
+    background: var(--or);
+    color: var(--noir);
+}
+
+footer {
+    text-align: center;
+    color: var(--or);
+    font-size: 14px;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin-top: 35px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--or-clair);
+    outline-offset: 5px;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* TÉLÉPHONES ET TABLETTES */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 12px 10px 35px;
+    }
+
+    body {
+        font-size: 21px;
+    }
+
+    .texte {
+        padding: 5px 18px 10px;
+    }
+
+    .question {
+        font-size: 23px;
+    }
+
+    .citation {
+        font-size: 24px;
+    }
+
+    .cadeau {
+        padding: 25px 15px;
+    }
+
+    .couleurs {
+        gap: 15px;
+    }
+
+    .bouton {
+        padding: 12px 20px;
+        font-size: 21px;
+    }
+
+    .signature {
+        font-size: 25px;
+    }
+
+    .ligne {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<!-- SECRET DU 2 DÉCEMBRE -->
+
+<article class="secret">
+
+    <img
+        class="ambiance"
+        src="jour02/ambiance.jpg"
+        alt="Masque vénitien orné de plumes dans une ambiance éclairée aux chandelles"
+        fetchpriority="high">
+
+    <header>
+
+        <div class="date">
+            2 décembre 2026
+        </div>
+
+        <h1>
+            Derrière le masque
+        </h1>
+
+        <div class="ornement">
+            ❦
+        </div>
+
+    </header>
+
+
+    <section class="texte">
+
+        <p class="question">
+
+            Et si dissimuler une partie de soi
+            permettait, paradoxalement,
+            de se révéler davantage ?
+
+        </p>
+
+        <p>
+
+            Depuis des siècles, le masque accompagne
+            les êtres humains dans leurs rituels,
+            leurs célébrations et leurs représentations
+            artistiques. Dans les carnavals vénitiens,
+            il permettait notamment de brouiller
+            temporairement certaines distinctions sociales.
+
+        </p>
+
+        <p>
+
+            Dans notre univers, le masque peut revêtir
+            une tout autre dimension. Il protège
+            l'intimité, nourrit l'imaginaire et permet
+            parfois d'explorer une facette de sa
+            personnalité que l'on exprime rarement
+            au quotidien.
+
+        </p>
+
+        <p>
+
+            Il ne s'agit pas nécessairement
+            de devenir quelqu'un d'autre,
+            mais peut-être de s'autoriser
+            à être davantage soi-même.
+
+        </p>
+
+        <p class="citation">
+
+            Le masque ne dissimule pas toujours
+            la vérité. Parfois, il lui offre
+            un espace pour exister.
+
+        </p>
+
+        <div class="signature">
+
+            Dame Émanuelle &amp; DomSteel
+
+        </div>
+
+    </section>
+
+</article>
+
+
+<div class="ornement">
+    ❦
+</div>
+
+
+<!-- CRÉATION 3D DU JOUR -->
+
+<section class="cadeau">
+
+    <div class="collection">
+
+        La création 3D du jour
+
+    </div>
+
+    <h2>
+
+        Un secret à matérialiser
+
+    </h2>
+
+    <img
+        class="masque"
+        src="jour02/masque.jpg"
+        alt="Aperçu du prototype 3D du masque vénitien Cuir et Fantaisies"
+        loading="lazy">
+
+    <div class="collection">
+
+        Le masque vénitien
+
+    </div>
+
+    <p class="description">
+
+        Aujourd'hui, le Cabinet ne se contente
+        pas de dévoiler un secret.
+        Il t'offre la possibilité de lui donner forme.
+
+    </p>
+
+    <p class="description">
+
+        Inspirée du raffinement des masques
+        vénitiens, cette création associe
+        les arabesques baroques, les reliefs
+        ornementaux et le triskèle,
+        symbole de notre univers.
+
+    </p>
+
+    <p class="description">
+
+        Libre à toi d'en choisir les couleurs,
+        les finitions et de lui insuffler
+        ta propre personnalité.
+
+    </p>
+
+
+    <!-- INSPIRATIONS DE COULEURS -->
+
+    <div class="couleurs">
+
+        <div class="couleur">
+
+            <span class="pastille noir"></span>
+
+            Noir mystérieux
+
+        </div>
+
+        <div class="couleur">
+
+            <span class="pastille rouge"></span>
+
+            Rouge passion
+
+        </div>
+
+        <div class="couleur">
+
+            <span class="pastille argent"></span>
+
+            Argent vieilli
+
+        </div>
+
+        <div class="couleur">
+
+            <span class="pastille dore"></span>
+
+            Or antique
+
+        </div>
+
+    </div>
+
+    <p class="citation">
+
+        Quelle sera ta signature ?
+
+    </p>
+
+
+    <!-- TÉLÉCHARGEMENT DU FICHIER STL -->
+
+    <a
+        class="bouton"
+        href="jour02/masque.stl"
+        download="Masque_Cuir_et_Fantaisies.stl">
+
+        ↓ Télécharger le fichier STL
+
+    </a>
+
+    <p class="note">
+
+        Prototype 3D offert gratuitement.<br>
+
+        Format STL — Modèle monochrome.<br>
+
+        Les couleurs et finitions sont
+        laissées à ton imagination.
+
+    </p>
+
+</section>
+
+
+<!-- CONSEILS D'IMPRESSION -->
+
+<section class="atelier">
+
+    <h2>
+
+        À l'atelier
+
+    </h2>
+
+    <p>
+
+        Quelques suggestions pour donner vie
+        à cette création.
+
+    </p>
+
+    <div class="caracteristiques">
+
+        <div class="ligne">
+            <span>Largeur nominale</span>
+            <span>180 mm</span>
+        </div>
+
+        <div class="ligne">
+            <span>Format</span>
+            <span>STL</span>
+        </div>
+
+        <div class="ligne">
+            <span>Filament suggéré</span>
+            <span>PLA ou PLA+</span>
+        </div>
+
+        <div class="ligne">
+            <span>Buse suggérée</span>
+            <span>0,4 mm</span>
+        </div>
+
+        <div class="ligne">
+            <span>Hauteur de couche</span>
+            <span>0,12 à 0,16 mm</span>
+        </div>
+
+        <div class="ligne">
+            <span>Parois suggérées</span>
+            <span>3</span>
+        </div>
+
+        <div class="ligne">
+            <span>Supports</span>
+            <span>Selon l'orientation</span>
+        </div>
+
+    </div>
+
+    <p class="note">
+
+        Ce modèle est un prototype non testé
+        en impression physique. Vérifie
+        les dimensions, les supports,
+        la solidité et l'ajustement avant
+        toute utilisation.
+
+    </p>
+
+    <p>
+
+        Pour une finition antique, un filament
+        noir associé à une peinture dorée
+        ou argentée permettra de mettre
+        en valeur les reliefs du masque.
+
+    </p>
+
+</section>
+
+
+<div class="ornement">
+    ❦
+</div>
+
+
+<!-- AUTRE MODÈLE À DÉCOUVRIR -->
+
+<section class="inspiration">
+
+    <div class="collection">
+
+        Pour aller plus loin
+
+    </div>
+
+    <h2>
+
+        Une autre découverte
+
+    </h2>
+
+    <p>
+
+        Nous avons également sélectionné
+        un magnifique masque baroque
+        disponible sur Creality Cloud.
+
+    </p>
+
+    <p>
+
+        <strong>Mascara de Carnaval v2</strong>
+
+        <br>
+
+        Création originale de UTMNov3D
+
+    </p>
+
+    <a
+        class="bouton-secondaire"
+        href="https://www.crealitycloud.com/en/model-detail/69762d349af6a6e52ad145b6?cloudPlatform=0"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Découvrir sur Creality Cloud
+
+    </a>
+
+    <p class="note">
+
+        Modèle indépendant de notre création.<br>
+
+        Licence :
+
+        <a
+            href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            CC BY-NC-ND
+
+        </a>
+
+    </p>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
+<div class="ornement">
+    ❦
+</div>
+
+<p class="citation">
+
+    Un cadeau pour le plaisir de créer,
+    de découvrir et de partager.
+
+</p>
+
+<div class="signature">
+
+    Dame Émanuelle &amp; DomSteel
+
+</div>
+
+<p style="text-align:center;color:var(--or);">
+
+    Cuir &amp; Fantaisies
+
+</p>
+
+
+<!-- RETOUR AU CABINET -->
+
+<a class="retour" href="index.html">
+
+    ❦ Retour au Cabinet des secrets
+
+</a>
+
+<footer>
+
+    CUIR &amp; FANTAISIES
+
+    <br>
+
+    LE CABINET DES SECRETS — 2026
+
+</footer>
+
+</main>
+
+</body>
+
+</html>
