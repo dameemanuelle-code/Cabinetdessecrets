@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#231119">
+  <title>DomSteel, à travers mes yeux · Jour 5</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #f4e9dc;
+      background:
+        radial-gradient(ellipse at top right, #512636, transparent 60%),
+        #231119;
+      font-family: Georgia, serif;
+    }
+
+    main {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    nav,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.6rem 0;
+    }
+
+    nav {
+      border-bottom: 1px solid #b2956655;
+    }
+
+    a {
+      color: #e7c798;
+      text-underline-offset: 0.3em;
+    }
+
+    header {
+      max-width: 850px;
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .eyebrow {
+      color: #d4b588;
+      font: 0.75rem system-ui, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0.25em 0;
+      font-size: clamp(3.1rem, 8vw, 6rem);
+      line-height: 1.05;
+      font-weight: normal;
+    }
+
+    h1 em {
+      display: block;
+      color: #dcb6a9;
+      font-size: 0.63em;
+    }
+
+    h2 {
+      margin: 0 0 0.6em;
+      color: #dfba91;
+      font-size: 2.2rem;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    p {
+      font-size: clamp(1.1rem, 2vw, 1.25rem);
+      line-height: 1.8;
+    }
+
+    .intro {
+      max-width: 650px;
+      font-style: italic;
+    }
+
+    /* Album : les photos alternent à gauche et à droite sur grand écran. */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 5rem);
+      margin-bottom: 4.5rem;
+    }
+
+    .row:nth-of-type(even) .photo {
+      order: 2;
+    }
+
+    .photo {
+      display: block;
+      padding: 9px;
+      border: 1px solid #b2956688;
+      background: #110c10;
+      cursor: zoom-in;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid #b2956655;
+    }
+
+    .signature {
+      font-size: 1.65rem;
+      font-style: italic;
+    }
+
+    /* Visionneuse pour agrandir une photo. */
+    dialog {
+      max-width: 95vw;
+      max-height: 95dvh;
+      padding: 1rem;
+      color: #f4e9dc;
+      background: #180e14;
+      border: 1px solid #b29566;
+    }
+
+    dialog::backdrop {
+      background: #080408ed;
+    }
+
+    dialog img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 85vw;
+      max-height: 76dvh;
+      margin: auto;
+      object-fit: contain;
+    }
+
+    dialog form {
+      margin-bottom: 0.7rem;
+      text-align: right;
+    }
+
+    button {
+      padding: 0.65rem 1rem;
+      color: #f4e9dc;
+      background: #44232e;
+      border: 1px solid #b29566;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #efd09a;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 2.5rem 0 1.5rem;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+        margin-bottom: 3rem;
+      }
+
+      .row:nth-of-type(even) .photo {
+        order: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <nav aria-label="Navigation du calendrier">
+      <a href="index.html">← Calendrier de l’Avent</a>
+      <em>Cuir &amp; Fantaisies</em>
+    </nav>
+
+    <header>
+      <span class="eyebrow">Le Cabinet des secrets · Jour 5</span>
+      <h1>DomSteel, <em>à travers mes yeux</em></h1>
+      <p class="intro">
+        Il y en aurait long à dire sur ce que j’aime chez lui.
+        Je vais essayer de rester raisonnable, bien que ce ne soit pas
+        dans nos habitudes.
+      </p>
+    </header>
+
+    <section class="row">
+      <a class="photo" href="jour05/ensemble.jpg"
+         aria-label="Agrandir la photo de Dame Émanuelle et DomSteel ensemble">
+        <img src="jour05/ensemble.jpg"
+             alt="Dame Émanuelle et DomSteel, enlacés et souriants.">
+      </a>
+
+      <div>
+        <h2>Être entièrement moi-même</h2>
+        <p>
+          Notre première rencontre m’a fait découvrir un homme bienveillant
+          et capable d’aider sans rien demander en échange. Plus tard, j’ai
+          pu constater la force de son intensité, dans tout ce qu’il fait.
+          C’est la première personne avec qui je me permets d’être entièrement
+          moi-même sans avoir à donner des explications. On se comprend
+          souvent sans mots, ce qui fait en sorte que la vie au quotidien
+          avec lui est particulièrement harmonieuse.
+        </p>
+      </div>
+    </section>
+
+    <section class="row">
+      <a class="photo" href="jour05/portrait.jpg"
+         aria-label="Agrandir le portrait de DomSteel devant le foyer">
+        <img src="jour05/portrait.jpg"
+             alt="DomSteel en tenue noire, devant le foyer."
+             loading="lazy">
+      </a>
+
+      <div>
+        <h2>Ce sourire…</h2>
+        <p>
+          Si je veux être plus précise sur les petites choses qui me font
+          craquer, je dois commencer par son charme irrésistible.
+          Un seul de ses sourires est à faire fondre 🫦
+        </p>
+      </div>
+    </section>
+
+    <section class="row">
+      <a class="photo" href="jour05/audace.jpg"
+         aria-label="Agrandir le portrait de DomSteel en noir et rouge">
+        <img src="jour05/audace.jpg"
+             alt="DomSteel en tenue noire et rouge, les bras croisés."
+             loading="lazy">
+      </a>
+
+      <div>
+        <h2>Son audace</h2>
+        <p>
+          J’adore son audace qui me surprend toujours. C’est un homme qui
+          n’a pas froid aux yeux, ce qui nous permet de pouvoir toujours
+          aller plus loin dans tout ce qu’on entreprend.
+        </p>
+      </div>
+    </section>
+
+    <section class="row">
+      <a class="photo" href="jour05/confidence.jpg"
+         aria-label="Agrandir le portrait de DomSteel dans le fauteuil">
+        <img src="jour05/confidence.jpg"
+             alt="DomSteel installé dans un fauteuil."
+             loading="lazy">
+      </a>
+
+      <div>
+        <h2>Ce qu’il me confie</h2>
+        <p>
+          Il a également ce côté vulnérable auquel j’ai la chance d’avoir
+          accès à l’occasion et qui me remplit de désir pour lui.
+        </p>
+      </div>
+    </section>
+
+    <section class="row">
+      <a class="photo" href="jour05/quotidien.jpg"
+         aria-label="Agrandir la photo de DomSteel dans la cuisine">
+        <img src="jour05/quotidien.jpg"
+             alt="DomSteel dans la cuisine."
+             loading="lazy">
+      </a>
+
+      <div>
+        <h2>La vie avec lui</h2>
+        <p>
+          C’est une personne d’une intelligence rare, malgré son côté qui
+          fonce sans réfléchir. C’est ce qui rend notre vie pleine de
+          rebondissements en tous genres.
+        </p>
+      </div>
+    </section>
+
+    <section class="row">
+      <a class="photo" href="jour05/complicite.jpg"
+         aria-label="Agrandir le portrait de DomSteel sur le canapé baroque">
+        <img src="jour05/complicite.jpg"
+             alt="DomSteel sur un canapé baroque noir."
+             loading="lazy">
+      </a>
+
+      <div>
+        <h2>Notre complicité</h2>
+        <p>
+          Je vais finir par notre incroyable complicité en matière de
+          sexualité épanouie et hors de l’ordinaire.
+        </p>
+        <p>Je me sens vraiment chanceuse de l’avoir dans ma vie.</p>
+      </div>
+    </section>
+
+    <footer>
+      <a href="index.html">Refermer le tiroir</a>
+      <span class="signature">Dame Émanuelle</span>
+    </footer>
+  </main>
+
+  <dialog aria-label="Photographie agrandie">
+    <form method="dialog">
+      <button autofocus>Fermer ×</button>
+    </form>
+    <img alt="">
+  </dialog>
+
+  <script>
+    const viewer = document.querySelector("dialog");
+    const fullPhoto = viewer.querySelector("img");
+
+    document.querySelectorAll(".photo").forEach(link => {
+      link.addEventListener("click", event => {
+        if (typeof viewer.showModal !== "function") return;
+
+        event.preventDefault();
+        fullPhoto.src = link.href;
+        fullPhoto.alt = link.querySelector("img").alt;
+        viewer.showModal();
+      });
+    });
+
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+  </script>
+</body>
+</html>
