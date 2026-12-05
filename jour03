@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 3 · Une de nos matinées | Cuir &amp; Fantaisies</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #51232e, #211319 70%);
+      color: #37251f;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      max-width: 48rem;
+      margin: auto;
+      padding: 2rem 1.2rem 3rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      color: #e8c99a;
+      font-size: 0.88rem;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.25em;
+    }
+
+    /* Parchemin ivoire */
+    article {
+      position: relative;
+      padding: clamp(2rem, 7vw, 5.2rem) clamp(1.4rem, 7vw, 5rem);
+      background-color: #f5e7ca;
+      background-image:
+        radial-gradient(ellipse at 2% 1%, #b5915560, transparent 32%),
+        linear-gradient(
+          90deg,
+          #b7956338,
+          transparent 8%,
+          transparent 94%,
+          #b7956355
+        );
+      border: 1px solid #c6a878;
+      box-shadow: 0 0.8rem 2rem #10090d88;
+    }
+
+    /* Bords enroulés du parchemin */
+    article::before,
+    article::after {
+      content: "";
+      position: absolute;
+      top: -0.5rem;
+      right: -0.45rem;
+      left: -0.45rem;
+      height: 1rem;
+      border-radius: 40% / 25%;
+      background: linear-gradient(
+        #987646,
+        #e6cd9f 27%,
+        #f1dfb9 47%,
+        #c5a576 80%,
+        #9a784d
+      );
+      box-shadow: 0 3px 5px #50351e35;
+    }
+
+    article::after {
+      top: auto;
+      bottom: -0.5rem;
+      transform: rotate(180deg);
+    }
+
+    header {
+      text-align: center;
+    }
+
+    small {
+      color: #704c33;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0.55em 0;
+      color: #602b36;
+      font-size: clamp(2.3rem, 7vw, 4rem);
+      font-style: italic;
+      font-weight: normal;
+      line-height: 1.05;
+    }
+
+    /* Fleuron et filets d’or sous le titre */
+    .flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      width: 65%;
+      margin: 1.4rem auto;
+      color: #96713c;
+    }
+
+    .flourish::before,
+    .flourish::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #bca070;
+    }
+
+    p {
+      margin: 1.05em 0;
+      font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+      line-height: 1.72;
+    }
+
+    .lead {
+      margin-bottom: 2em;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .opening::first-letter {
+      float: left;
+      margin: 0.08em 0.08em 0 0;
+      color: #762e3e;
+      font-size: 3.45em;
+      line-height: 0.9;
+    }
+
+    footer {
+      margin-top: 2rem;
+      color: #662c39;
+      font-size: 1.25rem;
+      font-style: italic;
+      text-align: right;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      nav,
+      article::before,
+      article::after {
+        display: none;
+      }
+
+      article {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <nav aria-label="Navigation du calendrier">
+      <a href="index.html">← Calendrier de l’Avent</a>
+      <span>Cuir &amp; Fantaisies</span>
+    </nav>
+
+    <article>
+      <header>
+        <small>Tiroir du 3 décembre</small>
+        <h1>Une de nos matinées</h1>
+        <div class="flourish" aria-hidden="true">❦</div>
+      </header>
+
+      <p class="lead">Voici un petit récit d’une de nos matinées…</p>
+
+      <p class="opening">
+        Au réveil, je sens déjà que ce matin sera un de ceux que je préfère…
+        un très kinky.
+      </p>
+
+      <p>
+        Après quelques câlins et bisous (eh oui, il y a ça aussi), mon coquin
+        se lève pour aller faire un tour à la salle de bain et en profite pour
+        se changer un peu… Il choisit un de ses collants roses préférés ainsi
+        qu’un petit haut rose scintillant qui lui va à ravir. C’est peut-être
+        un homme, mais il a des jambes et des fesses incroyablement sexy et,
+        surtout, de petits mamelons tellement sensibles et irrésistibles.
+      </p>
+
+      <p>
+        Comme nous aimons faire changement, je vais utiliser les chaînes qui
+        viennent d’être rapatriées de la maison pour lui offrir un beau bondage
+        matinal. Je prends grand soin de lui mettre des menottes en cuir aux
+        mains et aux pieds, qui seront renforcées par de petits cadenas, et
+        j’ajoute quelques cordes pour solidifier ce qui n’est pas attaché par
+        des chaînes. Il aime être restreint le plus possible dans ses mouvements,
+        car il est un incorrigible tannant qui essaye de reprendre le contrôle.
+        Mais je lui laisse rarement la chance de le faire…
+      </p>
+
+      <p>
+        Une fois bien ficelé, je peux enfin commencer à profiter de son beau
+        petit corps. J’hésite entre commencer par ses mamelons, son sexe ou
+        ses fesses… Hummmmm…
+      </p>
+
+      <p>
+        Paradoxalement, c’est avec lui que je développe le plus mon côté
+        bisexuel, car j’adore les seins en général et je peux passer beaucoup
+        de temps à jouer avec ceux-ci. Je m’offre donc cette entrée en matière
+        avant de descendre une main doucement vers son entrejambe pour prendre
+        en main certaines choses… Il est dur comme de la roche et j’en profite
+        pour le faire monter quelques fois proche de l’orgasme avant d’arrêter
+        juste à temps. Ça peut durer des heures tellement j’aime ça.
+      </p>
+
+      <p>
+        Vous vous demandez peut-être ce que je fais pour mon plaisir… Eh bien,
+        je ne me gêne pas pour utiliser toutes les ressources disponibles :
+        bouches, membre viril, mains… Je vous laisse imaginer la scène quand
+        je décide de m’installer de façon un peu brusque sur son visage,
+        la chatte avide de sentir sa langue gourmande s’y introduire.
+        Un délice !
+      </p>
+
+      <p>
+        La séance a duré au moins six heures et la finale a été remarquable,
+        car il m’a mise au défi de le faire jouir uniquement par la stimulation
+        de ses mamelons… Je me suis donc mise à la tâche sans lui donner la
+        chance de prendre son souffle. Ce fut d’une telle intensité qu’il
+        s’est mis à trembler pendant plusieurs minutes. Je l’ai laissé
+        reprendre son souffle avant de le détacher doucement. Le reste de la
+        journée a été plus sage, mais c’était un excellent départ… 😉
+      </p>
+
+      <footer>Dame Émanuelle</footer>
+    </article>
+  </main>
+</body>
+</html>
