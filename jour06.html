@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Jour 6 — Nos débuts | Cuir & Fantaisies</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --or: #d4b477;
+      --or-clair: #f2dfb5;
+      --creme: #f6ead6;
+      --bourgogne: #500f20;
+      --noir: #0c0709;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          ellipse at top,
+          #4a1020 0%,
+          #210a12 35%,
+          #0c0709 80%
+        );
+      background-attachment: fixed;
+      color: var(--creme);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      text-align: center;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 950px;
+      margin: auto;
+      padding: 40px 0 60px;
+    }
+
+    /* IDENTITÉ */
+
+    .marque {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--or);
+    }
+
+    .ornement {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 25px auto;
+      color: var(--or);
+      font-size: 22px;
+    }
+
+    .ornement::before,
+    .ornement::after {
+      content: "";
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--or),
+        transparent
+      );
+    }
+
+    /* TITRES */
+
+    .jour {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-top: 35px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 9vw, 95px);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--or-clair);
+      margin: 12px 0;
+      line-height: 1.1;
+    }
+
+    .sous-titre {
+      font-size: 24px;
+      font-style: italic;
+      color: var(--or);
+      margin-bottom: 35px;
+    }
+
+    /* INTRODUCTION */
+
+    .introduction {
+      max-width: 680px;
+      margin: 35px auto;
+      font-size: 25px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .introduction p {
+      margin: 18px 0;
+    }
+
+    .citation {
+      color: var(--or-clair);
+      font-style: italic;
+      font-size: 29px;
+    }
+
+    /* BANDE DESSINÉE */
+
+    .cadre-bd {
+      position: relative;
+      padding: 8px;
+      margin: 35px auto 20px;
+      border: 1px solid #b28b4c;
+      border-radius: 5px;
+      background: #13090d;
+      box-shadow:
+        0 15px 50px rgba(0,0,0,0.65),
+        0 0 25px rgba(181,139,74,0.12);
+    }
+
+    .cadre-interieur {
+      border: 1px solid rgba(212,180,119,0.5);
+      padding: 5px;
+    }
+
+    .bd {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .instruction {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.8;
+      letter-spacing: 1px;
+      color: #c8ae8b;
+      margin: 15px auto 25px;
+    }
+
+    /* BOUTONS */
+
+    .bouton {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 1px solid var(--or);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--or-clair);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bouton:hover {
+      background: var(--or);
+      color: var(--noir);
+      box-shadow: 0 0 20px rgba(212,180,119,0.2);
+    }
+
+    /* AGRANDISSEMENT */
+
+    .visionneuse {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8,4,6,0.98);
+      overflow: auto;
+      padding: 65px 10px 30px;
+    }
+
+    .visionneuse.active {
+      display: block;
+    }
+
+    .visionneuse img {
+      display: block;
+      width: max(100%, 850px);
+      height: auto;
+      margin: auto;
+    }
+
+    .fermer {
+      position: fixed;
+      top: 12px;
+      right: 18px;
+      z-index: 10000;
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--or);
+      border-radius: 50%;
+      background: #210a12;
+      color: var(--or-clair);
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* VERSION TEXTE */
+
+    details {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      border-top: 1px solid rgba(212,180,119,0.35);
+      border-bottom: 1px solid rgba(212,180,119,0.35);
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--or);
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .recit {
+      text-align: left;
+      font-size: 23px;
+      line-height: 1.6;
+      padding: 15px;
+    }
+
+    .dialogue {
+      color: var(--or-clair);
+      font-style: italic;
+      text-align: center;
+      font-size: 27px;
+    }
+
+    /* CONCLUSION */
+
+    .conclusion {
+      max-width: 650px;
+      margin: 45px auto;
+      font-size: 26px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .suite {
+      color: var(--or);
+      font-size: 39px;
+      font-style: italic;
+      margin: 25px auto;
+    }
+
+    .signature {
+      font-size: 28px;
+      font-style: italic;
+      color: var(--or-clair);
+      margin: 35px auto;
+    }
+
+    footer {
+      margin-top: 55px;
+      color: #a78c72;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+    /* AFFICHAGE MOBILE */
+
+    @media (max-width: 600px) {
+
+      .container {
+        width: 94%;
+        padding-top: 30px;
+      }
+
+      .marque {
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      .jour {
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+
+      .introduction {
+        font-size: 22px;
+        padding: 0 12px;
+      }
+
+      .citation {
+        font-size: 25px;
+      }
+
+      .cadre-bd {
+        padding: 4px;
+      }
+
+      .cadre-interieur {
+        padding: 3px;
+      }
+
+      .conclusion {
+        font-size: 23px;
+        padding: 0 12px;
+      }
+
+      .signature {
+        font-size: 24px;
+      }
+
+      .recit {
+        font-size: 21px;
+        padding: 5px;
+      }
+
+      .bouton {
+        padding: 14px 20px;
+        font-size: 11px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="marque">
+      Cuir &amp; Fantaisies
+    </div>
+
+    <div class="ornement">❦</div>
+
+    <div class="jour">
+      6 décembre
+    </div>
+
+    <h1>Nos débuts</h1>
+
+    <div class="sous-titre">
+      Première partie
+    </div>
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+
+      <p>
+        Certains d’entre vous connaissent déjà une partie
+        de notre histoire. D’autres s’interrogent encore
+        sur les circonstances qui ont réuni
+        Dame Émanuelle et DomSteel.
+      </p>
+
+      <p>
+        Aujourd’hui, nous avons choisi de vous ouvrir
+        un petit chapitre de notre intimité,
+        sous une forme un peu différente.
+      </p>
+
+      <p class="citation">
+        Si on m’avait dit qu’un jour, je raconterais
+        notre histoire en commençant par mes genoux
+        et un rouleau de ruban gris…
+      </p>
+
+    </section>
+
+    <div class="ornement">✦</div>
+
+    <!-- BANDE DESSINÉE -->
+
+    <section class="cadre-bd">
+
+      <div class="cadre-interieur">
+
+        <img
+          src="jour06.png"
+          alt="Bande dessinée racontant la rencontre de Dame Émanuelle et DomSteel à l’Opalace."
+          class="bd"
+          onclick="ouvrirImage()"
+        >
+
+      </div>
+
+    </section>
+
+    <p class="instruction">
+      Touchez la bande dessinée pour l’agrandir.
+    </p>
+
+    <button class="bouton" onclick="ouvrirImage()">
+      Agrandir la bande dessinée
+    </button>
+
+    <!-- VERSION TEXTE -->
+
+    <details>
+
+      <summary>Lire le récit en version texte</summary>
+
+      <div class="recit">
+
+        <p>
+          Quand je suis entrée à l’Opalace,
+          DomSteel était au guichet en train
+          de payer son entrée.
+        </p>
+
+        <p>
+          Je m’étais blessée aux deux genoux.
+          Il a pris le temps de me soigner.
+        </p>
+
+        <p class="dialogue">
+          « Du ruban gris ? Vraiment ? »
+        </p>
+
+        <p>
+          On a gardé contact. Très vite,
+          on a parlé d’autre chose que de mes genoux…
+        </p>
+
+        <p>
+          Au fil de nos conversations,
+          j’ai découvert un homme hors de l’ordinaire.
+        </p>
+
+      </div>
+
+    </details>
+
+    <!-- CONCLUSION -->
+
+    <section class="conclusion">
+
+      <p>
+        J’étais loin de me douter, ce soir-là,
+        de la place que cet homme allait occuper
+        dans ma vie.
+      </p>
+
+      <p>
+        Et encore moins de toutes les fantaisies
+        que nous allions partager…
+      </p>
+
+      <div class="suite">
+        À suivre…
+      </div>
+
+    </section>
+
+    <div class="ornement">❦</div>
+
+    <div class="signature">
+      Dame Émanuelle &amp; DomSteel
+    </div>
+
+    <!-- RETOUR AU CALENDRIER -->
+
+    <a href="index.html" class="bouton">
+      Retour au calendrier de l’Avent
+    </a>
+
+    <footer>
+      © 2026 CUIR &amp; FANTAISIES<br>
+      TOUS DROITS RÉSERVÉS
+    </footer>
+
+  </main>
+
+  <!-- VISIONNEUSE PLEIN ÉCRAN -->
+
+  <div
+    id="visionneuse"
+    class="visionneuse"
+    role="dialog"
+    aria-label="Bande dessinée agrandie"
+    aria-modal="true"
+  >
+
+    <button
+      class="fermer"
+      onclick="fermerImage()"
+      aria-label="Fermer"
+    >
+      &times;
+    </button>
+
+    <img
+      src="jour06.png"
+      alt="Nos débuts — Première partie"
+    >
+
+  </div>
+
+  <script>
+
+    const visionneuse =
+      document.getElementById("visionneuse");
+
+    function ouvrirImage() {
+
+      visionneuse.classList.add("active");
+
+      document.body.style.overflow = "hidden";
+
+      visionneuse.scrollTop = 0;
+      visionneuse.scrollLeft = 0;
+
+      visionneuse.querySelector(".fermer").focus();
+
+    }
+
+    function fermerImage() {
+
+      visionneuse.classList.remove("active");
+
+      document.body.style.overflow = "";
+
+    }
+
+    document.addEventListener("keydown", function(event) {
+
+      if (event.key === "Escape") {
+        fermerImage();
+      }
+
+    });
+
+    visionneuse.addEventListener("click", function(event) {
+
+      if (event.target === visionneuse) {
+        fermerImage();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
