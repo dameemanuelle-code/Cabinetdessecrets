@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jour 8 — Une question de taille… | Cuir & Fantaisies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top,
+        #48101f 0%,
+        #210810 35%,
+        #100609 65%,
+        #080506 100%);
+    color: #f1e3ce;
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+}
+
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 45px 35px;
+    background: rgba(12, 5, 8, 0.78);
+    border: 1px solid #a38249;
+    outline: 1px solid rgba(190, 151, 81, 0.4);
+    outline-offset: -8px;
+    border-radius: 16px;
+    box-shadow: 0 0 55px rgba(0, 0, 0, 0.7);
+    animation: apparition 1.5s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.marque {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: #c9a66b;
+    margin-bottom: 12px;
+}
+
+.calendrier {
+    font-size: 21px;
+    font-style: italic;
+    color: #c7ad86;
+}
+
+.ornement {
+    color: #c9a66b;
+    font-size: 29px;
+    margin: 22px 0;
+}
+
+.jour {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    letter-spacing: 6px;
+    color: #c9a66b;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.15;
+    color: #e3c38a;
+    margin: 15px 0 30px;
+}
+
+.separateur {
+    width: 65%;
+    height: 1px;
+    margin: 30px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b99456,
+        transparent
+    );
+}
+
+.texte {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 24px;
+    line-height: 1.55;
+}
+
+.texte p {
+    margin: 23px 0;
+}
+
+.introduction {
+    font-style: italic;
+    color: #e5d1b4;
+}
+
+.question {
+    font-size: clamp(28px, 4vw, 36px);
+    font-style: italic;
+    font-weight: 600;
+    color: #e3bd78;
+    margin: 35px 0;
+    line-height: 1.3;
+}
+
+.video-cadre {
+    width: 100%;
+    max-width: 680px;
+    margin: 35px auto;
+    padding: 7px;
+    border: 1px solid #bc9655;
+    border-radius: 14px;
+    background: #090607;
+    box-shadow:
+        0 0 25px rgba(174, 130, 58, 0.15),
+        0 12px 35px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #000;
+}
+
+.legende {
+    font-size: 19px;
+    font-style: italic;
+    color: #bda37c;
+    margin-top: -18px;
+    margin-bottom: 35px;
+}
+
+.signature {
+    margin-top: 35px;
+    font-size: 29px;
+    font-style: italic;
+    color: #e2bf80;
+}
+
+.entreprise {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+    color: #b9985f;
+}
+
+.retour {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 30px;
+    border: 1px solid #b99456;
+    border-radius: 5px;
+    color: #e1c18a;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    background: rgba(105, 20, 42, 0.25);
+    transition: all 0.35s ease;
+}
+
+.retour:hover {
+    background: #5d1529;
+    color: #fff0d4;
+    box-shadow: 0 0 18px rgba(193, 151, 78, 0.3);
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 15px;
+    color: #9a8364;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        margin: 15px auto;
+        padding: 35px 19px;
+    }
+
+    .marque {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .calendrier {
+        font-size: 19px;
+    }
+
+    .texte {
+        font-size: 21px;
+        line-height: 1.5;
+    }
+
+    .signature {
+        font-size: 25px;
+    }
+
+    .video-cadre {
+        padding: 5px;
+    }
+
+    .retour {
+        font-size: 11px;
+        padding: 14px 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="marque">
+        Cuir &amp; Fantaisies
+    </div>
+
+    <div class="calendrier">
+        Le calendrier de l'Avent
+    </div>
+
+    <div class="ornement">❦</div>
+
+    <div class="jour">
+        Jour 08
+    </div>
+
+    <h1>Une question de taille…</h1>
+
+    <div class="separateur"></div>
+
+    <div class="texte">
+
+        <p class="introduction">
+            Certaines personnes collectionnent les timbres,
+            d’autres les œuvres d’art…
+        </p>
+
+        <p class="introduction">
+            Chez Cuir &amp; Fantaisies,
+            nos goûts sont quelque peu différents.
+        </p>
+
+        <p>
+            Des formes, des couleurs, des dimensions
+            et des textures qui témoignent de notre
+            curiosité et de notre goût pour la diversité.
+        </p>
+
+        <p>
+            Certains sont plutôt discrets,
+            d’autres franchement ambitieux.
+            Quelques-uns suscitent même cette fameuse question…
+        </p>
+
+        <div class="question">
+            « Mais qui peut bien vouloir ça ? »
+        </div>
+
+        <p>
+            Aujourd’hui, nous vous ouvrons les portes
+            d’une partie de notre collection privée.
+        </p>
+
+        <p class="introduction">
+            Installez-vous confortablement
+            et laissez la curiosité faire le reste…
+        </p>
+
+    </div>
+
+    <div class="ornement">✦</div>
+
+    <!-- VIDÉO DU JOUR 8 -->
+
+    <div class="video-cadre">
+
+        <video controls playsinline preload="metadata">
+
+            <source src="collection.mp4" type="video/mp4">
+
+            Votre navigateur ne prend pas en charge
+            la lecture de cette vidéo.
+
+        </video>
+
+    </div>
+
+    <div class="legende">
+        Un petit tour de notre collection privée…
+    </div>
+
+    <div class="separateur"></div>
+
+    <div class="signature">
+        Dame Émanuelle &amp; DomSteel
+    </div>
+
+    <div class="entreprise">
+        Cuir &amp; Fantaisies
+    </div>
+
+    <div class="ornement">❦</div>
+
+    <a href="index.html" class="retour">
+        Retour au calendrier
+    </a>
+
+    <div class="footer">
+        © 2026 Cuir &amp; Fantaisies
+        <br>
+        Réservé aux adultes de 18 ans et plus
+    </div>
+
+</main>
+
+</body>
+</html>
